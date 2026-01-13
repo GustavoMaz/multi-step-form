@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Multi-step form</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar start -->
+  <div class="wrapper">
+    <nav>
+      <ul class="nav-list">
+        <li>
+          <div class="nav-item__inner">
+            <button type="button" class="nav-step" title="Go to step 1" value="1">1</button>
+            <div>
+              <div class="step-1 description">Step 1</div>
+              Your info
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="nav-item__inner">
+            <button type="button" class="nav-step" title="Go to step 2" value="2">2</button>
+            <div>
+              <div class="step-2 description">Step 2</div>
+              Select plan
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="nav-item__inner">
+            <button type="button" class="nav-step" title="Go to step 3" value="3">3</button>
+            <div>
+              <div class="step-3 description">Step 3</div>
+              Add-ons
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="nav-item__inner">
+            <button type="button" class="nav-step" title="Go to step 4" value="4">4</button>
+            <div>
+              <div class="step-4 description">Step 4</div>
+              Summary
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <!-- Sidebar end -->
+
+    <form>
+      <!-- Step 1 start -->
+      <fieldset id="step-1" class="page">
+        <legend class="subtitle">Personal info</legend>
+        <div>
+          <p>Please provide your name, email address, and phone number.</p>
+          <div>
+            <div class="personal-info-item">
+              <label for="name">Name</label>
+              <input type="text" name="name" id="name" placeholder="e.g. Stephen King">
+            </div>
+            <div class="personal-info-item">
+              <label for="email">Email Address</label>
+              <input type="email" name="email" id="email" placeholder="e.g. stephenking@lorem.com">
+            </div>
+            <div class="personal-info-item">
+              <label for="phone-number">Phone Number</label>
+              <input type="tel" inputmode="numeric" name="phone-number" id="phone-number" placeholder="e.g. +1 234 567 890">
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="next" data-jump="1">Next Step</button>
+        </div>
+      </fieldset>
+      <!-- Step 1 end -->
+      <!-- Step 2 start -->
+      <fieldset id="step-2" class="page">
+        <legend class="subtitle">Select your plan</legend>
+        <div>
+          <p>You have the option of monthly or yearly billing.</p>
+          <div class="cards plans">
+            <div class="card">
+              <label for="arcade" class="plan card__inner">
+                <img src="./assets/images/icon-arcade.svg" alt="Arcade" class="plan-icon">
+                <div class="plan-info">
+                  <span class="card-name">Arcade</span>
+                  <span class="plan-pricing description">
+                    $<span class="price">9</span>/<span class="period">mo</span>
+                  </span>
+                </div>
+              </label>
+              <input type="radio" id="arcade" value="arcade" name="plan" checked></input>
+            </div>
+            <div class="card">
+              <label for="advanced" class="plan card__inner">
+                <img src="./assets/images/icon-advanced.svg" alt="Advanced" class="plan-icon">
+                <div class="plan-info">
+                  <span class="card-name">Advanced</span>
+                  <span class="plan-pricing description">
+                    $<span class="price">12</span>/<span class="period">mo</span>
+                  </span>
+                </div>
+              </label>
+              <input type="radio" id="advanced" value="advanced" name="plan"></input>
+            </div>
+            <div class="card">
+              <label for="pro" class="plan card__inner">
+                <img src="./assets/images/icon-pro.svg" alt="Pro" class="plan-icon">
+                <div class="plan-info">
+                  <span class="card-name">Pro</span>
+                  <span class="plan-pricing description">
+                    $<span class="price">15</span>/<span class="period">mo</span>
+                  </span>
+                </div>
+              </label>
+              <input type="radio" id="pro" value="pro" name="plan"></input>
+            </div>
+          </div>
+          <div class="billing-wrapper">
+            <input type="radio" name="billing" id="monthly" value="monthly" checked>
+            <label for="monthly" name="billing">Monthly</label>
+            <div class="slider"></div>
+            <input type="radio" name="billing" id="yearly" value="yearly">
+            <label for="yearly" name="billing">Yearly</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="back" data-jump="-1">Go Back</button>
+          <button type="button" type="button" class="next" data-jump="1">Next Step</button>
+        </div>
+      </fieldset>
+      <!-- Step 2 end -->
+      <!-- Step 3 start -->
+      <fieldset id="step-3" class="page">
+        <legend class="subtitle">Pick add-ons</legend>
+        <p>Add-ons help enhance your gaming experience.</p>
+        <div class="card">
+          <label class="addon card card__inner">
+            <input type="checkbox" value="online-service" name="online-service">
+            <div class="addon-info">
+              <span class="card-name">Online service</span>
+              <span class="description">Access to multiplayer games</span>
+            </div>
+            <span class="addon-pricing description">
+              +$<span class="price">1</span>/<span class="period">mo</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="card">
+          <label class="addon card card__inner">
+            <input type="checkbox" value="larger-storage" name="larger-storage">
+            <div class="addon-info">
+              <span class="card-name">Larger storage</span>
+              <span class="description">Extra 1TB of cloud save</span>
+            </div>
+            <span class="addon-pricing description">
+              +$<span class="price">2</span>/<span class="period">mo</span>
+            </span>
+          </label>
+        </div>
+        
+        <div class="card">
+          <label class="addon card card__inner">
+            <input type="checkbox" value="customizable-profile" name="customizable-profile">
+            <div class="addon-info">
+              <span class="card-name">Customizable Profile</span>
+              <span class="description">Custom theme on your profile</span>
+            </div>
+            <span class="addon-pricing description">
+              +$<span class="price">2</span>/<span class="period">mo</span>
+            </span>
+          </label>
+        </div>
+        
+        <div class="actions">
+          <button type="button" class="back" data-jump="-1">Go Back</button>
+          <button type="button" class="next" data-jump="1">Next Step</button>
+        </div>
+      </fieldset>
+      <!-- Step 3 end -->
+      <!-- Step 4 start -->
+      <fieldset id="step-4" class="page">
+        <legend class="subtitle">Finishing up</legend>
+        <p>Double-check everything looks OK before confirming.</p>
+
+        <table class="confirmation">
+          <tbody>
+            <tr class="chosen-plan">
+              <td>
+                <div class="chosen-plan__inner">
+                  <span class="card-name">Arcade <span class="chosen-plan-billing-period">Monthly&#41;</span></span>
+                  <button type="button" class="change-plan description" data-jump="-2">Change</button>
+                </div>
+              </td>
+              <td class="chosen-plan-price">$9/mo</td>
+            </tr>
+            <!-- Template addon
+            <tr>
+              <td class="description">Online service</td>
+              <td>+$1/mo</td>
+            </tr> 
+            -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="description">Total (per <span class="billing-period">month</span>)</td>
+              <td>$<span class="price">9</span>/<span class="period">mo</span></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="actions">
+          <button type="button" class="back" data-jump="-1">Go Back</button>
+          <button class="next" data-jump="1" type="submit">Confirm</button>
+        </div>
+      </fieldset>
+      <!-- Step 4 end -->
+      <!-- Step 5 start -->
+      <div id="step-5" class="page">
+        <img src="./assets/images/icon-thank-you.svg" class="thank-you-icon" alt="">
+        <h2 class="subtitle">Thank you!</h2>
+        <p>
+          Thanks for confirming your subscription! We hope you have fun
+          using our platform. If you ever need support, please feel free
+          to email us at <a href="mailto:support@loremgaming.com">support@loremgaming.com.</a>
+        </p>
+      <!-- Step 5 end -->
+      </div>
+    </form>
+  </div>
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded by <a href="#">Gustavo Mazurkiewitz</a>.
+  </div>
+  <script src="./script.js"></script>
+</body>
+
+</html>
